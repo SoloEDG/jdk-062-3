@@ -1,5 +1,5 @@
 import type { Work } from '../../../shared/types';
-const key='jdk062-works-v1';
+const key='jdk062-works-v2';
 export function readWorks():Work[] {
   try {
     const value=JSON.parse(localStorage.getItem(key)??'[]') as Work[];

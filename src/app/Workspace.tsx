@@ -3,6 +3,7 @@ import { FilmPanel } from '../features/membrane';
 import { SurfaceView,ViewControls } from '../features/observer';
 import { ExperimentPanel } from '../features/experiment';
 import { ArchivePanel } from '../features/archive';
+import { TopologyPanel,RotationPanel } from '../features/topology';
 import { useSculpture } from './useSculpture';
 export function Workspace() {
   const s=useSculpture();
@@ -14,7 +15,18 @@ export function Workspace() {
           {s.comparison&&<SurfaceView surface={s.comparison.surface} frames={s.comparison.frames} view={s.view} selected={s.selected} change={s.changeView} dragFrame={()=>{}}/>}
         </div><ViewControls view={s.view} change={s.changeView}/>
         {s.comparison&&<div className="comparison-note">{s.comparison.title} · 面积差 {(s.surface.area-s.comparison.surface.area).toFixed(3)}<button onClick={()=>s.compare(null)}>结束对比</button></div>}
-      </section><p role="status">{s.notice}</p><ExperimentPanel {...s} kick={s.kick} toggle={()=>s.setRunning(!s.running)}/><ArchivePanel {...s}/></div>
+      </section><p role="status">{s.notice}</p>
+      <div className="topology-grid"><TopologyPanel schemes={s.topology.schemes} selected={s.topology.selected}
+        selectedSignature={s.topology.selectedSignature} setSelectedSignature={s.topology.setSelectedSignature}
+        selectedContact={s.topology.selectedContact} setSelectedContact={s.topology.setSelectedContact}
+        net={s.topology.net} frames={s.frames} turnRecords={s.topology.turnRecords}
+        focusTurn={s.topology.focusTurn} setFocusTurn={s.topology.setFocusTurn}/>
+        <RotationPanel turnRecords={s.topology.turnRecords} mark={s.topology.mark}
+          focusTurn={s.topology.focusTurn} setFocusTurn={s.topology.setFocusTurn}
+          nodes={s.topology.net.nodes} strands={s.topology.net.strands} schemes={s.topology.schemes}
+          archive={s.topology.archive} archivedSignature={s.topology.archivedSignature} archivedTurn={s.topology.archivedTurn} seam={s.topology.seam}/>
+      </div>
+      <ExperimentPanel {...s} kick={s.kick} toggle={()=>s.setRunning(!s.running)}/><ArchivePanel {...s}/></div>
     </div><footer>离散曲面实验 · 相对长度与面积 · 彩色用于观察几何，不作为膜厚测量</footer>
   </main>;
 }
